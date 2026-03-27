@@ -2,6 +2,7 @@
 import { Command } from "commander";
 
 import { autogenCmd } from "./commands/autogen";
+import { llmsCmd } from "./commands/llms";
 
 async function main(): Promise<void> {
   const program = new Command();
@@ -11,8 +12,9 @@ async function main(): Promise<void> {
   // Global options
   program.option("-o, --overwrite", "overwrite existing files", false);
 
-  // Add the autogen command to the main program
+  // Add commands to the main program
   program.addCommand(autogenCmd);
+  program.addCommand(llmsCmd);
 
   await program.parseAsync();
 }

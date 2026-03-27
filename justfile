@@ -82,6 +82,7 @@ alias t := test
 [group("docusaurus")]
 build: autogen
     bun docusaurus build
+    just cli llms
 
 # Deploy website to Vercel
 [group("docusaurus")]
